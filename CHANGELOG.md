@@ -2,6 +2,14 @@
 All notable changes to this package will be documented in this file. The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 
 
+## [0.7.1] - 2026-12-01
+
+### Fixed
+
+-  `ConfigureFlipper_Dual` with no EOS switch (-1, the default) no longer fires the hard winding when it is configured.
+   The hard winding's trigger was `89` (one shot: fire on receipt); it is now `81`, so it fires only from the flipper switch. (F40)
+
+
 ## [0.7.0] - 2026-11-17
 
 Everything since 0.6.7, in one release (replaces the 0.6.8 - 0.6.23 test builds).
