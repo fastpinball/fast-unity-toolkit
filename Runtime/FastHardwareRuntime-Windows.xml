@@ -1007,8 +1007,8 @@
             <summary>
             Converts an arbitrary colour to its nearest standard-palette index: a single
             saturation check picks Grey, otherwise the hue angle is computed directly from RGB
-            and mapped to a row in O(1) (see GetHueAngle/GetHueRow), then the shade column is
-            derived directly from brightness. No table scan of any kind.
+            and mapped to a row in O(1) (see GetHueAngle/GetHueRow), then the column nearest the
+            colour's brightness and saturation is picked from that row's 14 (no full-table scan).
             </summary>
         </member>
         <member name="M:FAST_Pinball.FastSerialCommunicator.SetPortWriteCapacity(System.Int32,System.Int32)">

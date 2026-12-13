@@ -2,6 +2,28 @@
 All notable changes to this package will be documented in this file. The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 
 
+## [0.7.3] - 2026-12-13
+
+### Changed
+
+-  `StandardPixelPalette` is John's 2026-09-18 design again (16 rows x 14 columns, 224 entries). Row 0: true black,
+   8 greys 16-216, then white 224. Rows 1-15 (the same 15 hues): 8 shades 16-216, the full 255 colour, then 5
+   desaturation levels at full brightness (saturation 0.86 down to 0.30, never white). Before, every row was one
+   brightness ramp (floor -> 224) with no pale colours, so a pale colour showed as its full-saturation hue.
+   `GetIndex` still finds the row in O(1) from the hue, then picks the column nearest the colour's brightness and
+   saturation (14 compares). Entries are uploaded as (n + 0.5) / 255 so the colour-table send's truncation gives the
+   exact design byte. (F42)
+
+
+## [0.7.2] - 2026-12-07
+
+### Changed
+
+-  `ConfigureFlipper_Dual` with no EOS switch (-1): the hard winding now uses driver mode `18` (Pulse + Hold, hold power 0)
+   instead of `10` (Pulse). Releasing the flipper button now cuts the power pulse short, so a quick tap gives a short,
+   weak flip (a tap pass) instead of always the full pulse. A held button still gets the whole pulse. (F41)
+
+
 ## [0.7.1] - 2026-12-01
 
 ### Fixed
